@@ -72,7 +72,7 @@
   },
   "music": {
     "title": "Música",
-    "intro": "«ESA NOCHE» para escuchar y en vivo, y después todo el catálogo. Elige tu plataforma.",
+    "intro": "«ESA NOCHE» para escuchar y en videoclip, y después todo el catálogo. Elige tu plataforma.",
     "listenOn": "Escuchar en {platform}",
     "playerTitle": "Reproductor de Spotify de Lunayla",
     "playerLoad": "Escuchar aquí",
@@ -83,7 +83,9 @@
     "featuring": "con {name}",
     "coverAlt": "Portada del sencillo {title}",
     "videos": "Videos y sesiones",
+    "new": "Nuevo",
     "videoKinds": {
+      "clip": "Videoclip oficial",
       "live": "En vivo",
       "visualizer": "Visualizer",
       "acoustic": "Acústico"

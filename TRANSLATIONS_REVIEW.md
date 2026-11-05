@@ -49,7 +49,7 @@ Strings identical in all three languages (codes, names) are omitted.
 | `about.facts.2` | Voix · piano · sax alto · flûte | Vocals · piano · alto sax · flute | Voz · piano · saxo alto · flauta |
 | `about.photoAlt` | Lunayla chante les yeux fermés, micro à la main, dans une lumière chaude. | Lunayla sings with her eyes closed, mic in hand, in warm light. | Lunayla canta con los ojos cerrados, micrófono en mano, bajo una luz cálida. |
 | `music.title` | Musique | Music | Música |
-| `music.intro` | « ESA NOCHE » en écoute et en live, puis tout le catalogue. Choisis ta plateforme. | “ESA NOCHE” to stream and live, then the whole catalogue. Pick your platform. | «ESA NOCHE» para escuchar y en vivo, y después todo el catálogo. Elige tu plataforma. |
+| `music.intro` | « ESA NOCHE » en écoute et en vidéoclip, puis tout le catalogue. Choisis ta plateforme. | “ESA NOCHE” to stream and as a music video, then the whole catalogue. Pick your platform. | «ESA NOCHE» para escuchar y en videoclip, y después todo el catálogo. Elige tu plataforma. |
 | `music.listenOn` | Écouter sur {platform} | Listen on {platform} | Escuchar en {platform} |
 | `music.playerTitle` | Lecteur Spotify de Lunayla | Lunayla Spotify player | Reproductor de Spotify de Lunayla |
 | `music.playerLoad` | Écouter ici | Listen here | Escuchar aquí |
@@ -60,6 +60,8 @@ Strings identical in all three languages (codes, names) are omitted.
 | `music.featuring` | avec {name} | with {name} | con {name} |
 | `music.coverAlt` | Pochette du single {title} | Cover art for the single {title} | Portada del sencillo {title} |
 | `music.videos` | Vidéos et sessions | Videos and sessions | Videos y sesiones |
+| `music.new` | Nouveau | New | Nuevo |
+| `music.videoKinds.clip` | Vidéoclip officiel | Official music video | Videoclip oficial |
 | `music.videoKinds.live` | Live | Live | En vivo |
 | `music.videoKinds.acoustic` | Acoustique | Acoustic | Acústico |
 | `music.playVideo` | Lire la vidéo : {title} | Play video: {title} | Reproducir el video: {title} |
@@ -137,6 +139,7 @@ Strings identical in all three languages (codes, names) are omitted.
 
 | Key | Français | English | Español |
 |---|---|---|---|
+| `gallery-PHOTO-Disco.alt` | Lunayla, lunettes de soleil et robe vert pâle, touche une boule disco devant un mur violet et vert, à côté d'une chaîne stéréo rétro. | Lunayla, in sunglasses and a pale green dress, touches a disco ball in front of a purple and green wall, next to a vintage stereo. | Lunayla, con gafas de sol y vestido verde claro, toca una bola de discoteca frente a una pared morada y verde, junto a un equipo de música retro. |
 | `gallery-1.alt` | Lunayla chante assise, lunettes de soleil et chemise bleue, devant un guitariste et un percussionniste pendant un spectacle acoustique. | Lunayla sings seated, in sunglasses and a blue shirt, in front of a guitarist and a percussionist during an acoustic show. | Lunayla canta sentada, con gafas de sol y camisa azul, delante de un guitarrista y un percusionista durante un concierto acústico. |
 | `gallery-PHOTO-MAUVE-2.alt` | Lunayla assise sur la marche d'une porte violette, un foulard magenta noué en haut, regarde sur le côté. | Lunayla sits on the step of a purple door, wearing a magenta scarf as a top, looking to the side. | Lunayla sentada en el escalón de una puerta morada, con un pañuelo magenta como top, mira hacia un lado. |
 | `gallery-2.alt` | Lunayla chante et danse, le bras levé, entourée d'un guitariste, d'un percussionniste et d'un claviériste. | Lunayla sings and dances with one arm raised, surrounded by a guitarist, a percussionist and a keyboard player. | Lunayla canta y baila con un brazo en alto, rodeada de un guitarrista, un percusionista y un teclista. |

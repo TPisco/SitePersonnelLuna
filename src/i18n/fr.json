@@ -72,7 +72,7 @@
   },
   "music": {
     "title": "Musique",
-    "intro": "« ESA NOCHE » en écoute et en live, puis tout le catalogue. Choisis ta plateforme.",
+    "intro": "« ESA NOCHE » en écoute et en vidéoclip, puis tout le catalogue. Choisis ta plateforme.",
     "listenOn": "Écouter sur {platform}",
     "playerTitle": "Lecteur Spotify de Lunayla",
     "playerLoad": "Écouter ici",
@@ -83,7 +83,9 @@
     "featuring": "avec {name}",
     "coverAlt": "Pochette du single {title}",
     "videos": "Vidéos et sessions",
+    "new": "Nouveau",
     "videoKinds": {
+      "clip": "Vidéoclip officiel",
       "live": "Live",
       "visualizer": "Visualizer",
       "acoustic": "Acoustique"

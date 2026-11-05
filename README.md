@@ -31,7 +31,7 @@ src/
 ├─ data/
 │  ├─ site.json        ← email, streaming and social links, latest release link
 │  ├─ achievements.json← the dated Parcours list (milestones, media, what is next)
-│  ├─ music.json       ← singles, YouTube videos (`featured` = the big live video) and the EP (`ep.singles`)
+│  ├─ music.json       ← singles, YouTube videos (`featured` = the big video under the player) and the EP (`ep.singles`)
 │  └─ gallery.json     ← gallery photos + alt text in 3 languages
 ├─ assets/
 │  ├─ photos/          ← hero, about, stage and gallery photos (originals, never shipped as-is)

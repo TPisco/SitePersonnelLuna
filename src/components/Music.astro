@@ -76,12 +76,15 @@ type VideoKind = keyof Dict['music']['videoKinds'];
       </div>
     </div>
 
-    <div class="music__live" data-reveal>
-      <div class="music__live-video">
+    <div class="music__featured" data-reveal>
+      <div class="music__featured-video">
         <VideoCard video={featured} t={t} meta={false} sizes="(min-width: 1240px) 780px, (min-width: 1000px) 64vw, 92vw" />
       </div>
-      <div class="music__live-text">
-        <span class="tag video-tag">{t.music.videoKinds[featured.kind as VideoKind]}</span>
+      <div class="music__featured-text">
+        <p class="music__featured-tags">
+          <span class="tag music__new">{t.music.new}</span>
+          <span class="tag video-tag">{t.music.videoKinds[featured.kind as VideoKind]}</span>
+        </p>
         <h3 class="display title-md">{featured.title}</h3>
       </div>
     </div>
@@ -117,7 +120,7 @@ type VideoKind = keyof Dict['music']['videoKinds'];
       {
         otherVideos.map((video) => (
           <li>
-            <VideoCard video={video} t={t} sizes="(min-width: 700px) 46vw, 92vw" />
+            <VideoCard video={video} t={t} sizes="(min-width: 1240px) 390px, (min-width: 1000px) 31vw, (min-width: 700px) 46vw, 92vw" />
           </li>
         ))
       }
@@ -284,17 +287,22 @@ type VideoKind = keyof Dict['music']['videoKinds'];
     font-size: 0.875rem;
   }
 
-  /* ---------- Featured live video (right under the player) ---------- */
-  .music__live {
+  /* ---------- Featured video (right under the player) ---------- */
+  .music__featured {
     display: grid;
     gap: 1rem 2rem;
     margin-top: clamp(1.5rem, 4vw, 2.5rem);
   }
-  .music__live-text {
+  .music__featured-text {
     display: grid;
     gap: 0.6rem;
     justify-items: start;
     align-content: end;
+  }
+  .music__featured-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
   }
   .video-tag {
     background: var(--purple);
@@ -333,8 +341,11 @@ type VideoKind = keyof Dict['music']['videoKinds'];
     .music__feature {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     }
-    .music__live {
+    .music__featured {
       grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    }
+    .videos {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 

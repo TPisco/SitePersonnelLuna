@@ -72,7 +72,7 @@
   },
   "music": {
     "title": "Music",
-    "intro": "“ESA NOCHE” to stream and live, then the whole catalogue. Pick your platform.",
+    "intro": "“ESA NOCHE” to stream and as a music video, then the whole catalogue. Pick your platform.",
     "listenOn": "Listen on {platform}",
     "playerTitle": "Lunayla Spotify player",
     "playerLoad": "Listen here",
@@ -83,7 +83,9 @@
     "featuring": "with {name}",
     "coverAlt": "Cover art for the single {title}",
     "videos": "Videos and sessions",
+    "new": "New",
     "videoKinds": {
+      "clip": "Official music video",
       "live": "Live",
       "visualizer": "Visualizer",
       "acoustic": "Acoustic"
