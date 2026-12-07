@@ -1,5 +1,6 @@
 ---
 // The root only picks a language: saved choice → browser language (EN/ES) → French.
+// On Vercel, vercel.json redirects "/" on the server first, so this page is the fallback for local previews and other hosts.
 import { defaultLang, langs, localePath } from '../i18n';
 
 const fallback = localePath(defaultLang);

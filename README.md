@@ -1,9 +1,10 @@
 # Lunayla: official website
 
 A one-page, trilingual (FR / EN / ES) presentation site for the artist Lunayla.
-Static [Astro](https://astro.build) site: no backend, no payments, no cookies. Visits and page speed are measured with Vercel Web Analytics and Speed Insights (cookieless, see [Deploy](#deploy)).
+Static [Astro](https://astro.build) site: no backend, no payments, no tracking cookies (one `lang` cookie remembers the language a visitor picks). Visits and page speed are measured with Vercel Web Analytics and Speed Insights (cookieless, see [Deploy](#deploy)).
 
-- French is the default: `/fr/`, `/en/`, `/es/`. The root `/` sends visitors to their saved language, or to their browser language if it is English or Spanish, else to French.
+- French is the default: `/fr/`, `/en/`, `/es/`. The root `/` sends visitors to their saved language, or to their browser language if it is English or Spanish, else to French. On Vercel the server does this before any page loads (`redirects` in `vercel.json`, reading the `lang` cookie the language switch sets, then the browser's Accept-Language). `src/pages/index.astro` does the same in the browser, for local previews and other hosts.
+- Security headers (a Content-Security-Policy and friends) are in `vercel.json` too. A new embed from another site needs its address added to `frame-src` there. `public/.well-known/security.txt` says who to contact about a security problem; renew its `Expires` date every year.
 - Sections: Hero → About → Music (ESA NOCHE + the live video first) → Highlights (Points forts) → Uva (the EP) → Journey (Parcours) → Gallery → Professional contact.
 - Styling: plain CSS with custom properties (the palette lives in `src/styles/global.css`), no CSS framework.
 
@@ -81,7 +82,7 @@ as francisco-tuozzo.com. There is also a "Copy" button for the address.
 **Vercel (recommended, zero config):** push the repo to GitHub, then "Add New → Project" on Vercel and import it.
 Vercel detects Astro automatically (build `npm run build`, output `dist`).
 The canonical URL, Open Graph links and sitemap use Vercel's production domain automatically.
-With a custom domain, add an environment variable `SITE_URL=https://your-domain.com` in the Vercel project settings and redeploy.
+With a custom domain, add an environment variable `SITE_URL=https://your-domain.com` in the Vercel project settings and redeploy. Also change the `Canonical` line in `public/.well-known/security.txt` to the new domain (or add a second `Canonical` line), since security tools ignore the file when it isn't listed at the address they fetched it from.
 
 **Analytics and Speed Insights:** the site includes [Vercel Web Analytics](https://vercel.com/docs/analytics) (`@vercel/analytics`, the `<Analytics />` tag)
 and [Vercel Speed Insights](https://vercel.com/docs/speed-insights) (`@vercel/speed-insights`, the `<SpeedInsights />` tag), both at the end of `src/layouts/Base.astro`.

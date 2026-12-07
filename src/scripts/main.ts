@@ -109,15 +109,30 @@ function initSections() {
   // Honor a hash coming from another language (e.g. /en/#music).
   if (location.hash) update(location.hash.slice(1));
 
-  langLinks.forEach((link) =>
-    link.addEventListener('click', () => {
-      try {
-        localStorage.setItem('lang', link.dataset.langLink!);
-      } catch {
-        /* storage unavailable: nothing to remember */
-      }
-    }),
-  );
+  // Keep the cookie in step with the saved choice on every visit: choices saved
+  // before the cookie existed get one, and browsers that cap script-set cookies
+  // at a few days have theirs renewed.
+  try {
+    const saved = localStorage.getItem('lang');
+    if (saved && langLinks.some((link) => link.dataset.langLink === saved)) rememberLang(saved);
+  } catch {
+    /* storage unavailable: nothing to copy */
+  }
+
+  langLinks.forEach((link) => link.addEventListener('click', () => rememberLang(link.dataset.langLink!)));
+}
+
+/**
+ * Remembers the visitor's language: in localStorage for the root page's script,
+ * and as a cookie so Vercel sends "/" straight to it (see vercel.json).
+ */
+function rememberLang(lang: string) {
+  try {
+    localStorage.setItem('lang', lang);
+  } catch {
+    /* storage unavailable: the cookie still works */
+  }
+  document.cookie = `lang=${lang}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`;
 }
 
 /* ---------- Marquee pause buttons (WCAG 2.2.2) ---------- */
