@@ -1,7 +1,7 @@
 # Lunayla: official website
 
 A one-page, trilingual (FR / EN / ES) presentation site for the artist Lunayla.
-Static [Astro](https://astro.build) site: no backend, no payments, no cookies. Visits are counted with Vercel Web Analytics (cookieless, see [Deploy](#deploy)).
+Static [Astro](https://astro.build) site: no backend, no payments, no cookies. Visits and page speed are measured with Vercel Web Analytics and Speed Insights (cookieless, see [Deploy](#deploy)).
 
 - French is the default: `/fr/`, `/en/`, `/es/`. The root `/` sends visitors to their saved language, or to their browser language if it is English or Spanish, else to French.
 - Sections: Hero → About → Music (ESA NOCHE + the live video first) → Highlights (Points forts) → Uva (the EP) → Journey (Parcours) → Gallery → Professional contact.
@@ -38,7 +38,7 @@ src/
 │  ├─ covers/          ← single covers
 │  └─ thumbs/          ← video thumbnails
 ├─ components/         ← one file per section (Hero, About, Music, …)
-├─ layouts/Base.astro  ← <head>: SEO, Open Graph, hreflang, fonts + Vercel Analytics
+├─ layouts/Base.astro  ← <head>: SEO, Open Graph, hreflang, fonts + Vercel Analytics and Speed Insights
 ├─ pages/
 │  ├─ index.astro      ← language redirect for "/"
 │  └─ [lang]/index.astro ← the page, built once per language
@@ -83,10 +83,11 @@ Vercel detects Astro automatically (build `npm run build`, output `dist`).
 The canonical URL, Open Graph links and sitemap use Vercel's production domain automatically.
 With a custom domain, add an environment variable `SITE_URL=https://your-domain.com` in the Vercel project settings and redeploy.
 
-**Analytics:** the site includes [Vercel Web Analytics](https://vercel.com/docs/analytics) (`@vercel/analytics`, the `<Analytics />` tag at the end of `src/layouts/Base.astro`).
-It only counts once it is switched on in the Vercel project: open the project → **Analytics** tab → **Enable**, then redeploy.
-It uses no cookies and loads its script from the site's own domain (`/_vercel/insights/script.js`).
-Locally (`npm run dev`) it runs in debug mode and sends nothing. On Netlify or any other host the script does not exist, so remove the tag there.
+**Analytics and Speed Insights:** the site includes [Vercel Web Analytics](https://vercel.com/docs/analytics) (`@vercel/analytics`, the `<Analytics />` tag)
+and [Vercel Speed Insights](https://vercel.com/docs/speed-insights) (`@vercel/speed-insights`, the `<SpeedInsights />` tag), both at the end of `src/layouts/Base.astro`.
+Each one only works once it is switched on in the Vercel project: open the project → **Analytics** tab → **Enable**, and **Speed Insights** tab → **Enable**, then redeploy.
+They use no cookies and load their scripts from the site's own domain (`/_vercel/insights/script.js` and `/_vercel/speed-insights/script.js`).
+Locally (`npm run dev`) they run in debug mode and send nothing. On Netlify or any other host these scripts do not exist, so remove both tags there.
 
 **Netlify:** build command `npm run build`, publish directory `dist`. Netlify's `URL` variable is used automatically.
 
