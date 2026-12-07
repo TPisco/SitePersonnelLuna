@@ -6,6 +6,7 @@ import '../styles/global.css';
 import antonLatin from '@fontsource/anton/files/anton-latin-400-normal.woff2?url';
 import dmSansLatin from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
 import { getImage } from 'astro:assets';
+import Analytics from '@vercel/analytics/astro';
 import { langs, localePath, useTranslations, type Lang } from '../i18n';
 import { photo } from '../lib/assets';
 
@@ -71,5 +72,7 @@ const ogLocales = Object.fromEntries(langs.map((code) => [code, useTranslations(
     <script>
       import '../scripts/main';
     </script>
+    <!-- Vercel Web Analytics: cookieless page views, works once Analytics is enabled in the Vercel project. -->
+    <Analytics />
   </body>
 </html>
